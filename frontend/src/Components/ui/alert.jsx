@@ -1,6 +1,6 @@
 // src/components/ui/Alert.jsx
 import React from 'react';
-import styles from './Alert.module.css'; // <-- Correctly importing the CSS Module
+import styles from './alert.module.css'; // <-- Correctly importing the CSS Module
 
 export function Alert({ children, variant = 'default', className = '' }) {
   // Map the 'variant' prop to a specific CSS class name from the module

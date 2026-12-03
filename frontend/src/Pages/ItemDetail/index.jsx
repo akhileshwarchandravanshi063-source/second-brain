@@ -8,10 +8,10 @@ import { ArrowLeft, ExternalLink, Calendar, User, Link as LinkIcon, Twitter, Ima
 import { useDeleteItem } from "@/hooks/useDeleteItem";
 import { format } from "date-fns";
 
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Button } from "@/Components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/Components/ui/card";
+import { Badge } from "@/Components/ui/badge";
+import { Skeleton } from "@/Components/ui/skeleton";
 
 import styles from "./ItemDetail.module.css";
 

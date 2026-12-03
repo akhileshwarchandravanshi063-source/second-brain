@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { vaultApi } from "@/api/vaultApi";
 import { useQuery } from "@tanstack/react-query";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/Components/ui/button";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Plus, Sparkles, Inbox, AlertTriangle } from "lucide-react";
