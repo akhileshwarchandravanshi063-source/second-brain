@@ -3,7 +3,7 @@
   "private": true,
   "description": "AI Second Brain: save links, tweets and photos; search them by meaning.",
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.13"
   },
   "scripts": {
     "build": "npm ci --prefix backend && npm ci --include=dev --prefix frontend && npm run build --prefix frontend",

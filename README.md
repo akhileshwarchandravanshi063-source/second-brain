@@ -7,7 +7,7 @@ in plain language
 
 ## Setup
 
-Requires Node.js 22.5 or newer.
+Requires Node.js 22.13 or newer (for the built-in SQLite module).
 
 ```bash
 # 1. Backend
