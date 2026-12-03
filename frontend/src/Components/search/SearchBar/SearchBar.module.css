@@ -1,0 +1,135 @@
+/* src/components/search/SearchBar/SearchBar.module.css */
+
+.formContainer {
+    width: 100%;
+  }
+  
+  .inputWrapper {
+    position: relative;
+  }
+  
+  .searchIcon {
+    /* Equivalent to: absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-slate-400 */
+    position: absolute;
+    left: 1rem; /* 16px */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1.25rem; /* 20px */
+    height: 1.25rem; /* 20px */
+    color: #94a3b8; /* slate-400 */
+  }
+  
+  .searchInput {
+    /* Equivalent to: pl-12 pr-32 py-6 text-base border-slate-200 focus:border-indigo-300 focus:ring-indigo-200 rounded-xl shadow-sm */
+    width: 100%;
+    padding-left: 3rem; /* pl-12 */
+    padding-right: 8rem; /* pr-32 - adjusted to fit the button */
+    padding-top: 1rem; /* py-6 (approx) */
+    padding-bottom: 1rem; /* py-6 (approx) */
+    font-size: 1rem;
+    border: 1px solid #e2e8f0; /* border-slate-200 */
+    border-radius: 0.75rem; /* rounded-xl */
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); /* shadow-sm */
+    transition: all 0.2s ease-in-out;
+    outline: none; /* Remove default focus outline */
+  }
+  
+  .searchInput:focus {
+    border-color: #a5b4fc; /* focus:border-indigo-300 */
+    box-shadow: 0 0 0 4px rgba(165, 180, 252, 0.5); /* Focus ring effect */
+  }
+  
+  .searchButton {
+    /* Equivalent to: absolute right-2 top-1/2 transform -translate-y-1/2 */
+    position: absolute;
+    right: 0.5rem; /* right-2 */
+    top: 50%;
+    transform: translateY(-50%);
+    
+    /* Gradient and hover (Equivalent to bg-gradient-to-r from-indigo-600 to-purple-600) */
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 0.5rem;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    
+    /* Gradient definition */
+    background-image: linear-gradient(to right, #4f46e5, #9333ea);
+    transition: all 0.2s ease-in-out;
+    
+    display: flex;
+    align-items: center;
+  }
+  
+  .searchButton:hover:not(:disabled) {
+    /* Darker gradient on hover (Equivalent to hover:from-indigo-700 hover:to-purple-700) */
+    background-image: linear-gradient(to right, #4338ca, #7e22ce);
+  }
+  
+  .searchButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    /* Maintain the gradient on disabled state */
+  }
+  
+  .sparkleIcon {
+    width: 1rem;
+    height: 1rem;
+    margin-right: 0.5rem;
+  }
+  
+  /* --- Searching State Styles --- */
+  .isSearching {
+    /* Ensure the disabled button styling applies */
+    opacity: 0.9;
+    cursor: wait;
+  }
+  
+  .sparkleIconSpin {
+    width: 1rem;
+    height: 1rem;
+    margin-right: 0.5rem;
+    animation: spin 1s linear infinite; /* Custom animation for spinning */
+  }
+  
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+/* --- Responsive --- */
+.searchInput {
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+.searchInput::placeholder {
+  color: #94a3b8;
+  text-overflow: ellipsis;
+}
+.searchButton {
+  justify-content: center;
+  white-space: nowrap;
+}
+
+/* Phones: put the button under the input so the field gets the full width. */
+@media (max-width: 639px) {
+  .inputWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .searchIcon {
+    top: 27px; /* middle of the 54px-tall input, not of the input + button stack */
+  }
+  .searchInput {
+    padding: 0.875rem 1rem 0.875rem 2.75rem;
+  }
+  .searchButton {
+    position: static;
+    transform: none;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.75rem 1rem;
+  }
+}

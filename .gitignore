@@ -1,0 +1,17 @@
+# Dependencies and builds
+node_modules/
+frontend/dist/
+
+# Secrets: never commit real keys
+.env
+.env.*
+!.env.example
+
+# Local data (your vault, uploaded photos, downloaded model)
+backend/data/
+backend/uploads/
+backend/.model-cache/
+
+# OS / editor / logs
+.DS_Store
+*.log

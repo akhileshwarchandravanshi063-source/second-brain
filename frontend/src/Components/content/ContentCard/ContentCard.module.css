@@ -1,0 +1,392 @@
+/* src/components/content/ContentCard/ContentCard.module.css */
+
+/* --- Base Card Styles --- */
+
+.cardLink {
+    text-decoration: none; /* Remove underline from the React Router Link */
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+  
+  .card {
+    /* Base Card container: Simulates hover:shadow-xl, border-slate-200, rounded-xl */
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0; 
+    border-radius: 0.75rem; 
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+    height: 100%; /* Ensures cards in the grid have equal height */
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* Group hover effects on the card */
+  .card:hover {
+    border-color: #a5b4fc; /* hover:border-indigo-300 */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05); /* hover:shadow-xl */
+  }
+  
+  /* --- Photo Header --- */
+  .photoHeader {
+    position: relative;
+    height: 12rem; /* h-48 */
+    overflow: hidden;
+    background-color: #f1f5f9; /* bg-slate-100 */
+  }
+  
+  .photoImage {
+    /* Simulates group-hover:scale-105 */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease-in-out;
+  }
+  /* Apply scale on hover of the entire card (.card is the 'group') */
+  .card:hover .photoImage {
+    transform: scale(1.05);
+  }
+  
+  .iconCircle {
+    /* Absolute positioning for the icon badge */
+    position: absolute;
+    top: 0.75rem; /* top-3 */
+    right: 0.75rem; /* right-3 */
+    width: 2.5rem; /* w-10 h-10 */
+    height: 2.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+  .icon {
+    width: 1.25rem; /* w-5 h-5 */
+    height: 1.25rem;
+    color: #ffffff;
+  }
+  
+  .iconBox {
+      /* For Link/Tweet header icons (non-photo) */
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 0.5rem; /* rounded-lg */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1); /* shadow-md */
+      flex-shrink: 0;
+  }
+  
+  
+  /* --- Card Content Sections --- */
+  .cardHeader {
+    /* Equivalent to: pb-3 */
+    padding: 1rem 1rem 0.75rem 1rem;
+  }
+  .headerContent {
+      /* Equivalent to: flex items-start justify-between gap-3 */
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+  }
+  .headerTextWrapper {
+      /* Equivalent to: flex-1 min-w-0 */
+      flex: 1;
+      min-width: 0;
+  }
+  
+  .title {
+    /* Simulates line-clamp-2, font-semibold, text-slate-900 */
+    font-size: 1.125rem; 
+    font-weight: 600;
+    color: #0f172a;
+    
+    /* Line clamp (CSS only) */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    
+    transition: color 0.2s;
+  }
+  /* Apply hover color on the entire card hover */
+  .card:hover .title {
+    color: #4f46e5; /* group-hover:text-indigo-600 */
+  }
+  
+  .author {
+      /* Equivalent to: text-sm text-slate-500 mt-1 */
+      font-size: 0.875rem;
+      color: #64748b;
+      margin-top: 0.25rem;
+  }
+  
+  .cardContent {
+      /* Equivalent to: space-y-3 */
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex-grow: 1; /* Ensures content pushes footer down */
+  }
+  
+  .summary {
+      /* Simulates line-clamp-3, text-sm, text-slate-600 */
+      font-size: 0.875rem;
+      color: #475569;
+      
+      /* Line clamp (CSS only) */
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      overflow: hidden;
+  }
+  
+  /* --- Tags --- */
+  .tagContainer {
+      /* Equivalent to: flex flex-wrap gap-2 */
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+  }
+  
+  .badge {
+      /* Styles for the tag badge (from the Badge component refactoring) */
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.5rem; 
+      font-size: 0.75rem; 
+      line-height: 1; 
+      border-radius: 0.375rem;
+      white-space: nowrap;
+      
+      /* Specific colors for card tags: bg-slate-100 text-slate-700 */
+      background-color: #f1f5f9;
+      color: #475569;
+      border: 1px solid transparent;
+  }
+  .badgeExtra {
+      composes: badge;
+  }
+  
+  
+  /* --- Footer --- */
+  .footer {
+      /* Equivalent to: flex items-center justify-between pt-2 border-t border-slate-100 */
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-height: 2.75rem;
+      margin: 0 1rem;
+      padding: 0.5rem 0 0.75rem;
+      border-top: 1px solid #f1f5f9;
+  }
+  
+  .dateInfo {
+      /* Equivalent to: flex items-center gap-2 text-xs text-slate-500 */
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: #64748b;
+  }
+  
+  .calendarIcon {
+      width: 0.75rem; /* w-3 h-3 */
+      height: 0.75rem;
+  }
+  
+  .externalLinkIcon {
+      /* Equivalent to: w-4 h-4 text-slate-400 */
+      width: 1rem;
+      height: 1rem;
+      color: #94a3b8;
+      transition: color 0.2s;
+  }
+  /* Apply color on hover of the entire card (.card is the 'group') */
+  .card:hover .externalLinkIcon {
+      color: #4f46e5; /* group-hover:text-indigo-600 */
+  }
+
+  /* --- Footer actions (open link / delete) --- */
+  .footerActions {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+  }
+
+  .iconButton {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.375rem;
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+  }
+  .iconButton:hover,
+  .iconButton:focus-visible {
+      background-color: #eef2ff;
+      color: #4f46e5;
+  }
+  .deleteIconButton:hover,
+  .deleteIconButton:focus-visible {
+      background-color: #fef2f2;
+      color: #dc2626;
+  }
+
+  .actionIcon {
+      width: 1rem;
+      height: 1rem;
+  }
+
+  .spinIcon {
+      width: 1rem;
+      height: 1rem;
+      animation: spin 1s linear infinite;
+  }
+  @keyframes spin {
+      to { transform: rotate(360deg); }
+  }
+
+  /* Inline delete confirmation */
+  .confirmRow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      width: 100%;
+      flex-wrap: wrap;
+  }
+  .confirmText {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: #b91c1c;
+  }
+  .confirmActions {
+      display: flex;
+      gap: 0.375rem;
+  }
+  .cancelButton,
+  .confirmDeleteButton {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.3125rem 0.625rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      border-radius: 0.375rem;
+      cursor: pointer;
+      transition: background-color 0.2s;
+  }
+  .cancelButton {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+  }
+  .cancelButton:hover { background: #f8fafc; }
+  .confirmDeleteButton {
+      background: #dc2626;
+      color: #ffffff;
+      border: 1px solid #dc2626;
+  }
+  .confirmDeleteButton:hover { background: #b91c1c; }
+  .cancelButton:disabled,
+  .confirmDeleteButton:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+  }
+  
+  /* --- Type-Specific Accent Colors (Used to color the icon badge) --- */
+  .link-accent {
+    background: linear-gradient(to bottom right, #3b82f6, #2563eb); /* Blue Gradient */
+  }
+  .tweet-accent {
+    background: linear-gradient(to bottom right, #38bdf8, #0ea5e9); /* Sky Gradient */
+  }
+  .photo-accent {
+    background: linear-gradient(to bottom right, #a855f7, #9333ea); /* Purple Gradient */
+  }
+
+/* --- Search match explanation --- */
+.reason {
+    display: flex;
+    gap: 0.375rem;
+    padding: 0.5rem 0.625rem;
+    border-radius: 0.5rem;
+    background-color: #eef2ff;
+    color: #3730a3;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+}
+.reasonIcon {
+    flex-shrink: 0;
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-top: 0.125rem;
+}
+
+.categoryBadge {
+    composes: badge;
+    background-color: #e0f2fe;
+    color: #075985;
+    font-weight: 500;
+}
+
+.aiPending {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-left: 0.25rem;
+    color: #b45309;
+}
+
+/* --- Responsive --- */
+.title,
+.summary,
+.author {
+  overflow-wrap: anywhere;
+}
+.tagContainer {
+  min-width: 0;
+}
+.badge {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dateInfo {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+@media (max-width: 639px) {
+  .photoHeader {
+    height: 11rem;
+  }
+  .title {
+    font-size: 1.0625rem;
+  }
+}
+
+/* Touch screens: bigger tap targets for the card's footer buttons. */
+@media (pointer: coarse) {
+  .iconButton {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .cancelButton,
+  .confirmDeleteButton {
+    min-height: 2.5rem;
+    padding: 0.5rem 0.875rem;
+  }
+}

@@ -1,0 +1,75 @@
+.base { display:inline-flex; align-items:center; justify-content:center; border-radius:0.375rem; font-size:0.875rem; font-weight:500; transition:all .2s; }
+.default { background:#0f172a; color:#fff; padding:0.5rem 1rem; }
+.outline { border:1px solid #e2e8f0; background:#fff; color:#0f172a; padding:0.5rem 1rem; }
+.ghost { background:transparent; color:#0f172a; }
+.sm { padding:0.25rem 0.5rem; }
+.md { padding:0.5rem 1rem; }
+/* src/components/ui/Button.module.css */
+
+.base {
+    /* Equivalent to: inline-flex items-center justify-center transition-colors */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+    
+    /* Shared styling from the original 'base' class */
+    border-radius: 0.375rem; /* rounded-md */
+    font-size: 0.875rem; /* text-sm */
+    font-weight: 500; /* font-medium */
+  }
+  
+  /* --- Size Variants --- */
+  
+  .md {
+    /* Equivalent to: px-4 py-2 */
+    padding: 0.5rem 1rem;
+  }
+  
+  /* Add other sizes here (e.g., .sm, .lg) */
+  
+  
+  /* --- Color Variants --- */
+  
+  .default {
+    /* Equivalent to: bg-slate-900 text-white hover:bg-slate-800 */
+    background-color: #0f172a; /* slate-900 */
+    color: #ffffff; /* white */
+    border: 1px solid transparent;
+  
+    /* Hover effect */
+    &:hover {
+      background-color: #1e293b; /* slate-800 */
+    }
+  }
+  
+  .outline {
+    /* Equivalent to: border border-slate-200 hover:bg-slate-50 */
+    background-color: #ffffff;
+    color: #0f172a;
+    border: 1px solid #e2e8f0; /* border-slate-200 */
+  
+    /* Hover effect */
+    &:hover {
+      background-color: #f8fafc; /* slate-50 */
+    }
+  }
+  
+  .ghost {
+    /* Equivalent to: hover:bg-slate-100 */
+    background-color: transparent;
+    color: #0f172a;
+    border: 1px solid transparent;
+  
+    /* Hover effect */
+    &:hover {
+      background-color: #f1f5f9; /* slate-100 */
+    }
+  }
+  
+  /* Disabled state common to all buttons */
+  .base:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }

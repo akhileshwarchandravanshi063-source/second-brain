@@ -1,0 +1,10 @@
+.base { font-size:0.875rem; font-weight:600; color:#334155; display:block; margin-bottom:0.25rem; }
+/* src/components/ui/Label.module.css */
+
+.base {
+    /* Equivalent to: text-sm font-medium text-slate-700 */
+    font-size: 0.875rem; /* text-sm */
+    font-weight: 500; /* font-medium */
+    color: #475569; /* text-slate-700 */
+    display: block; /* Ensures the label takes up its own line by default */
+  }

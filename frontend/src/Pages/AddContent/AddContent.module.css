@@ -1,0 +1,221 @@
+/* src/components/Pages/AddContent/AddContent.module.css */
+
+/* --- Global Layout --- */
+.pageContainer {
+    /* Equivalent to: min-h-screen bg-gradient-to-br from-slate-50 to-indigo-50 p-6 md:p-8 */
+    min-height: 100vh;
+    padding: 1.5rem; /* p-6 */
+    background-color: #f8fafc; /* slate-50 */
+    background-image: linear-gradient(to bottom right, #f8fafc, #eef2ff);
+  }
+  
+  .maxwWrapper {
+    /* Equivalent to: max-w-3xl mx-auto */
+    max-width: 48rem; /* max-w-3xl */
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  /* --- Header & Back Button --- */
+  .headerGroup {
+    /* Equivalent to: flex items-center gap-4 mb-8 */
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .backButton {
+      /* Uses Button styles (variant="outline" size="icon") */
+  }
+  .arrowIcon {
+      width: 1rem;
+      height: 1rem;
+  }
+  
+  .pageTitle {
+    /* Equivalent to: text-3xl font-bold text-slate-900 */
+    font-size: 1.875rem; /* text-3xl */
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .subtitle {
+    /* Equivalent to: text-slate-600 mt-1 */
+    color: #475569;
+    margin-top: 0.25rem;
+    font-size: 0.875rem; /* text-sm */
+  }
+  .errorAlert {
+      margin-bottom: 1.5rem;
+  }
+  
+  
+  /* --- Main Card & Content --- */
+  .contentCard {
+    /* Equivalent to: border-slate-200 shadow-xl */
+    border-color: #e2e8f0;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+  }
+  .cardHeader {
+      /* Equivalent to: border-b border-slate-200 */
+      border-bottom: 1px solid #e2e8f0;
+  }
+  .cardTitle {
+      /* Equivalent to: flex items-center gap-2 */
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+  }
+  .sparkleTitleIcon {
+      /* Equivalent to: w-5 h-5 text-indigo-600 */
+      width: 1.25rem;
+      height: 1.25rem;
+      color: #4f46e5;
+  }
+  .cardContent {
+      padding-top: 1.5rem; /* pt-6 */
+  }
+  
+  /* --- Tabs --- */
+  .tabsList {
+    /* Equivalent to: grid w-full grid-cols-3 mb-6 */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+    margin-bottom: 1.5rem;
+    /* Ensure the gap is handled by the component's internal TabsList structure */
+  }
+  .tabTrigger {
+      /* Uses Button/TabsTrigger styles, and overrides for the internal layout */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+  }
+  .tabIcon {
+      width: 1rem;
+      height: 1rem;
+  }
+  
+  /* --- Form --- */
+  .form {
+      /* Equivalent to: space-y-4 */
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+  }
+  .formGrid {
+      /* Equivalent to: grid grid-cols-2 gap-4 */
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+  }
+  
+  .submitButton {
+    /* Uses Button styles, with gradient override. 
+       Equivalent to: w-full bg-gradient-to-r from-indigo-600 to-purple-600 */
+    width: 100%;
+    background-image: linear-gradient(to right, #4f46e5, #9333ea);
+  }
+  .submitButton:hover:not(:disabled) {
+      /* Equivalent to: hover:from-indigo-700 hover:to-purple-700 */
+      background-image: linear-gradient(to right, #4338ca, #7e22ce);
+  }
+  .loaderIcon {
+      /* Equivalent to: w-4 h-4 mr-2 animate-spin */
+      width: 1rem;
+      height: 1rem;
+      margin-right: 0.5rem;
+      animation: spin 1s linear infinite;
+  }
+  .sparkleIcon {
+      /* Equivalent to: w-4 h-4 mr-2 */
+      width: 1rem;
+      height: 1rem;
+      margin-right: 0.5rem;
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  
+  /* --- Info Block --- */
+  .infoBlock {
+    /* Equivalent to: mt-6 p-4 bg-indigo-50 rounded-xl border border-indigo-200 */
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background-color: #eef2ff; /* indigo-50 */
+    border-radius: 0.75rem;
+    border: 1px solid #c7d2fe; /* indigo-200 */
+  }
+  .infoTitle {
+    /* Equivalent to: font-semibold text-indigo-900 mb-2 flex items-center gap-2 */
+    font-weight: 600;
+    color: #3730a3; /* indigo-900 */
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .infoIcon {
+      width: 1rem;
+      height: 1rem;
+  }
+  .infoText {
+      /* Equivalent to: text-sm text-indigo-700 */
+      font-size: 0.875rem;
+      color: #4338ca; /* indigo-700 */
+  }
+/* ===================== Responsive ===================== */
+.headerGroup > div {
+  min-width: 0;
+}
+.backButton {
+  flex-shrink: 0;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+}
+.submitButton {
+  min-height: 2.75rem;
+}
+
+@media (min-width: 1024px) {
+  .pageContainer {
+    padding: 2.5rem 2rem;
+  }
+}
+
+/* Phones */
+@media (max-width: 639px) {
+  .pageContainer {
+    padding: 1.25rem 1rem 2rem;
+  }
+  .headerGroup {
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .pageTitle {
+    font-size: 1.5rem;
+  }
+  .cardHeader,
+  .cardContent {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .cardContent {
+    padding-top: 1rem;
+  }
+  /* Author and Date stack instead of squeezing side by side. */
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+  .tabsList {
+    gap: 0.375rem;
+    margin-bottom: 1rem;
+  }
+  .tabTrigger {
+    gap: 0.375rem;
+    padding: 0.625rem 0.25rem;
+    font-size: 0.875rem;
+    min-height: 2.75rem;
+  }
+}

@@ -1,0 +1,23 @@
+.base { width:100%; border:1px solid #e2e8f0; border-radius:0.375rem; padding:0.5rem 0.75rem; outline:none; }
+.base:focus { box-shadow:0 0 0 3px rgba(99,102,241,.25); border-color:#c7d2fe; }
+/* src/components/ui/Input.module.css */
+
+.base {
+    /* Equivalent to: w-full border rounded-md px-3 py-2 outline-none */
+    width: 100%;
+    border: 1px solid #e2e8f0; /* Default border color */
+    border-radius: 0.375rem; /* rounded-md */
+    padding: 0.5rem 0.75rem; /* px-3 py-2 */
+    font-size: 1rem;
+    line-height: 1.5;
+    outline: none; /* outline-none */
+    
+    /* Transition for a smooth focus effect */
+    transition: all 0.2s ease-in-out; 
+  }
+  
+  .base:focus {
+    /* Equivalent to: focus:ring-2 focus:ring-indigo-200 */
+    border-color: #c7d2fe; /* light indigo border on focus */
+    box-shadow: 0 0 0 2px #c7d2fe; /* Focus ring with a 2px offset (ring-2) */
+  }

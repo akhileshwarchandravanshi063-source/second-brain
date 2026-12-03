@@ -1,0 +1,320 @@
+/* src/components/Pages/Dashboard/Dashboard.module.css */
+
+/* --- Global Layout --- */
+.dashboardContainer {
+    /* Equivalent to: min-h-screen bg-gradient-to-br from-slate-50 to-indigo-50 */
+    min-height: 100vh;
+    /* Simulating the gradient background */
+    background-color: #f8fafc; /* slate-50 */
+    background-image: linear-gradient(to bottom right, #f8fafc, #eef2ff); /* subtle gradient to indigo-50 */
+  }
+  
+  .maxwWrapper {
+    /* Equivalent to: max-w-7xl mx-auto p-6 md:p-8 space-y-8 */
+    max-width: 80rem; /* max-w-7xl (arbitrary large width) */
+    margin-left: auto;
+    margin-right: auto;
+    padding: 1.5rem; /* p-6 */
+    padding-top: 2rem; /* md:p-8 */
+    padding-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem; /* space-y-8 */
+  }
+  
+  /* --- Header --- */
+  .headerGroup {
+    /* Equivalent to: flex flex-col md:flex-row justify-between items-start md:items-center gap-4 */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem; /* gap-4 */
+  }
+  @media (min-width: 768px) {
+      .headerGroup {
+          flex-direction: row;
+          align-items: center;
+      }
+  }
+  
+  .headerTitleBlock {
+      /* Container for title and subtitle */
+  }
+  
+  .pageTitle {
+    /* Equivalent to: text-3xl md:text-4xl font-bold text-slate-900 flex items-center gap-3 */
+    font-size: 1.875rem; /* text-3xl */
+    font-weight: 700; /* font-bold */
+    color: #0f172a; /* slate-900 */
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  @media (min-width: 768px) {
+      .pageTitle {
+          font-size: 2.25rem; /* text-4xl */
+      }
+  }
+  
+  .sparkleIcon {
+    /* Equivalent to: w-8 h-8 text-indigo-600 */
+    width: 2rem;
+    height: 2rem;
+    color: #4f46e5; /* indigo-600 */
+  }
+  
+  .subtitle {
+    /* Equivalent to: text-slate-600 mt-2 */
+    color: #475569; /* slate-600 */
+    margin-top: 0.5rem;
+  }
+  
+  .addButton {
+    /* Uses Button styles, but overrides for gradient. 
+       Equivalent to: bg-gradient-to-r from-indigo-600 to-purple-600 shadow-lg */
+    background-image: linear-gradient(to right, #4f46e5, #9333ea);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  }
+  .plusIcon {
+      width: 1.25rem; /* w-5 */
+      height: 1.25rem; /* h-5 */
+      margin-right: 0.5rem; /* mr-2 */
+  }
+  
+  
+  /* --- Search Bar Wrapper --- */
+  .searchBarWrapper {
+    /* Equivalent to: bg-white rounded-2xl shadow-lg p-6 border border-slate-200 */
+    background-color: #ffffff;
+    border-radius: 1rem; /* rounded-2xl */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05); /* shadow-lg */
+    padding: 1.5rem;
+    border: 1px solid #e2e8f0; /* border-slate-200 */
+  }
+  
+  .searchStatus {
+      /* Equivalent to: mt-4 flex items-center justify-between */
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+  }
+  
+  .statusText {
+      /* Equivalent to: text-sm text-slate-600 */
+      font-size: 0.875rem;
+      color: #475569;
+  }
+  .statusQuery {
+      /* Equivalent to: font-semibold text-indigo-600 */
+      font-weight: 600;
+      color: #4f46e5;
+  }
+  .clearButton {
+      /* Uses Button styles (variant="ghost" size="sm") */
+  }
+  
+  
+  /* --- Content Grid & Loading --- */
+  .contentGrid {
+    /* Equivalent to: grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 */
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 1.5rem; /* gap-6 */
+  }
+  @media (min-width: 768px) {
+      .contentGrid {
+          grid-template-columns: repeat(2, 1fr); /* md:grid-cols-2 */
+      }
+  }
+  @media (min-width: 1024px) {
+      .contentGrid {
+          grid-template-columns: repeat(3, 1fr); /* lg:grid-cols-3 */
+      }
+  }
+  
+  .loadingCardPlaceholder {
+      /* Equivalent to: h-64 bg-white rounded-xl animate-pulse */
+      height: 16rem;
+      background-color: #ffffff;
+      border-radius: 0.75rem;
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+  
+  /* --- Empty State --- */
+  .emptyState {
+    /* Equivalent to: flex flex-col items-center justify-center py-20 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 5rem; /* py-20 */
+    padding-bottom: 5rem;
+  }
+  .emptyIconCircle {
+    /* Equivalent to: w-24 h-24 bg-slate-100 rounded-full flex items-center justify-center mb-6 */
+    width: 6rem;
+    height: 6rem;
+    background-color: #f1f5f9;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem; /* mb-6 */
+  }
+  .emptyIcon {
+    /* Equivalent to: w-12 h-12 text-slate-400 */
+    width: 3rem;
+    height: 3rem;
+    color: #94a3b8;
+  }
+  .emptyTitle {
+    /* Equivalent to: text-2xl font-semibold text-slate-900 mb-2 */
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 0.5rem;
+  }
+  .emptyText {
+    /* Equivalent to: text-slate-600 mb-6 text-center max-w-md */
+    color: #475569;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    max-width: 28rem;
+  }
+  .emptyAddButton {
+      /* Uses Button styles, with the gradient override */
+      background-image: linear-gradient(to right, #4f46e5, #9333ea);
+  }
+  
+/* --- Notices --- */
+.noticeBanner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid #fde68a;
+  border-radius: 0.75rem;
+  background-color: #fffbeb;
+  color: #92400e;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.noticeBanner code {
+  padding: 0.0625rem 0.375rem;
+  border-radius: 0.25rem;
+  background-color: #fef3c7;
+  font-size: 0.8125rem;
+}
+.errorBanner {
+  border-color: #fecaca;
+  background-color: #fef2f2;
+  color: #991b1b;
+}
+.noticeIcon {
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.125rem;
+}
+.searchNotice {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  color: #92400e;
+}
+
+/* ===================== Responsive ===================== */
+.headerTitleBlock {
+  min-width: 0;
+}
+.searchStatus {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.statusText {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.contentGrid > * {
+  min-width: 0; /* let long card content shrink instead of widening the grid */
+}
+
+/* Tablets: two columns from 640px (portrait tablets and large phones in landscape). */
+@media (min-width: 640px) {
+  .contentGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .contentGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .maxwWrapper {
+    padding: 2.5rem 2rem;
+  }
+}
+
+/* Phones */
+@media (max-width: 639px) {
+  .maxwWrapper {
+    padding: 1.25rem 1rem 2rem;
+    gap: 1.25rem;
+  }
+  .headerGroup {
+    align-items: stretch;
+  }
+  .headerGroup > a,
+  .headerGroup .addButton {
+    width: 100%;
+  }
+  .pageTitle {
+    font-size: 1.5rem;
+    gap: 0.5rem;
+  }
+  .sparkleIcon {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex-shrink: 0;
+  }
+  .subtitle {
+    font-size: 0.875rem;
+  }
+  .addButton {
+    min-height: 2.75rem;
+  }
+  .searchBarWrapper {
+    padding: 1rem;
+    border-radius: 0.875rem;
+  }
+  .contentGrid {
+    gap: 1rem;
+  }
+  .emptyState {
+    padding: 3rem 0.5rem;
+  }
+  .emptyIconCircle {
+    width: 4.5rem;
+    height: 4.5rem;
+    margin-bottom: 1rem;
+  }
+  .emptyIcon {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .emptyTitle {
+    font-size: 1.25rem;
+  }
+  .noticeBanner {
+    margin-bottom: 0;
+  }
+}

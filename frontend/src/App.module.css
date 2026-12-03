@@ -1,0 +1,53 @@
+/* src/App.module.css */
+
+/* --- Base Application Styles --- */
+/* You would include your global layout styles here */
+.appContainer {
+    /* If you wrapped the entire app in this container, 
+       this is where you'd define the overall min-height, etc. */
+    min-height: 100vh;
+}
+
+/* --- Navigation Styles --- */
+.navBar {
+  /* Equivalent to: style={{ display: 'flex', gap: 12, padding: 12 }} */
+  display: flex;
+  gap: 0.75rem; /* 12px */
+  padding: 0.75rem; /* 12px */
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.navBar a {
+    text-decoration: none;
+    color: #4f46e5; /* indigo-600 */
+    font-weight: 500;
+    padding: 0.5rem;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.navBar a:hover {
+    background-color: #eef2ff; /* indigo-50 */
+}
+/* --- Responsive nav --- */
+.navBar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+}
+.navBar a {
+  min-height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+}
+@media (min-width: 640px) {
+  .navBar {
+    justify-content: flex-start;
+    padding-left: max(1.5rem, env(safe-area-inset-left));
+  }
+}
