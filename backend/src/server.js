@@ -8,16 +8,12 @@ import * as vault from "./vault.js";
 import { aiConfigured, providerInfo } from "./ai.js";
 import { EMBEDDING_MODEL, warmUpEmbeddings } from "./embeddings.js";
 import { UserInputError } from "./extract.js";
-import { authEnabled, loginHandler, logoutHandler, requireAuth, sessionHandler } from "./auth.js";
 import { FRONTEND_DIST, UPLOADS_DIR } from "./paths.js";
 
 const PORT = Number(process.env.PORT) || 3001;
 const TYPES = new Set(["link", "tweet", "photo"]);
 
 const app = express();
-// Behind a hosting proxy (Render etc.): trust it for the client IP and HTTPS detection.
-app.set("trust proxy", 1);
-app.disable("x-powered-by");
 app.use(express.json({ limit: "1mb" }));
 
 const upload = multer({
@@ -34,22 +30,15 @@ const route = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).ca
 
 const send = (res, row, status = 200) => res.status(status).json(db.toApi(row));
 
-// --- Public routes (no sign-in needed) ---
 app.get("/api/health", (_req, res) => {
   res.json({
     ok: true,
     ai: aiConfigured(),
     ...providerInfo(),
     embeddingModel: EMBEDDING_MODEL,
+    items: db.countRows(),
   });
 });
-app.get("/api/session", sessionHandler);
-app.post("/api/login", loginHandler);
-app.post("/api/logout", logoutHandler);
-
-// --- Everything below needs a session when APP_PASSWORD is set ---
-// (the vault API and the uploaded photos; the page itself stays public so it can show the sign-in form)
-app.use(["/api", "/uploads"], requireAuth);
 
 app.get("/api/items", (req, res) => {
   const type = TYPES.has(req.query.type) ? req.query.type : undefined;
@@ -101,13 +90,7 @@ app.post("/api/search", route(async (req, res) => {
 
 app.use("/api", (_req, res) => res.status(404).json({ error: "Unknown API route." }));
 
-app.use(
-  "/uploads",
-  express.static(UPLOADS_DIR, {
-    // Photos are private: let the browser cache them, but never shared caches.
-    setHeaders: (res) => res.setHeader("Cache-Control", "private, max-age=604800, immutable"),
-  })
-);
+app.use("/uploads", express.static(UPLOADS_DIR, { maxAge: "7d", immutable: true }));
 
 // Serve the built frontend (npm run build in ../frontend) when it exists.
 if (fs.existsSync(FRONTEND_DIST)) {
@@ -128,11 +111,6 @@ app.use((err, _req, res, _next) => {
 
 app.listen(PORT, () => {
   console.log(`Second Brain API on http://localhost:${PORT}`);
-  console.log(
-    authEnabled()
-      ? "Password protection on (APP_PASSWORD is set)"
-      : "Password protection OFF: anyone who can reach this server can use it. Set APP_PASSWORD to require a password."
-  );
   const { provider, model } = providerInfo();
   console.log(
     provider
