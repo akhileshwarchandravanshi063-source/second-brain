@@ -31,6 +31,14 @@ Use **Retry AI** on an item to process it after you add a key.
 To run as a single app, `npm run build` in `frontend/`, then `npm start` in `backend/`
 and open http://localhost:3001.
 
+## Password protection
+
+Set `APP_PASSWORD` to require a password (do this on any public server). Everything
+except the sign-in page is locked: the vault API, search, and the photo files. A sign-in
+lasts 30 days in that browser, and 10 wrong attempts from one address block sign-in for
+15 minutes. Also set `SESSION_SECRET` to a long random string (`openssl rand -hex 32`)
+so sign-ins survive server restarts. Changing `APP_PASSWORD` signs everyone out.
+
 ## How it works
 
 | Part | What it does |
@@ -52,7 +60,10 @@ and open http://localhost:3001.
 | POST | `/api/items/:id/enrich` | Re-runs AI enrichment |
 | DELETE | `/api/items/:id` | Also deletes the photo file and its embedding |
 | POST | `/api/search` | `{ query }` returns `{ mode, warning, results: [{ item, reason, score }] }` |
-| GET | `/api/health` | Shows which AI provider and model are in use |
+| GET | `/api/health` | Shows which AI provider and model are in use (public) |
+| GET | `/api/session` | `{ authRequired, authenticated }` (public) |
+| POST | `/api/login` | `{ password }` sets the session cookie (public) |
+| POST | `/api/logout` | Clears the session cookie |
 
 ## Costs and limits
 
